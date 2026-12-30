@@ -1,0 +1,257 @@
+
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coleta de lixo por rua</title>
+
+    <link rel="icon" href="trash.svg" type="image/png" />
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <style>
+        .body {
+            background-color: rgb(0, 89, 255);
+            background-image: url("coleta.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        .divform {
+            background-color: rgb(127, 239, 178);
+        }
+
+        .divtitle {
+            color: rgb(5, 49, 25);
+            font-family: "Libre Baskerville", serif;
+            font-size: 32px;
+            text-align: center;
+        }
+
+        .divlabel {
+            color: rgb(0, 0, 0);
+        }
+
+        .resultado {
+            color: rgb(0, 0, 0);
+            margin-top: 20px;
+            min-width: 250px;
+        }
+    </style>
+
+</head>
+
+<body class="body">
+
+    <div class="divtitle">
+        <h1 class="fw-bold">Horários de coleta de lixo</h1>
+        <span class="badge text-bg-success fs-6">
+            Demonstração interativa
+        </span>
+    </div>
+
+    <div
+        class="divform position-absolute top-50 start-50 translate-middle w-50 p-3 border border-dark rounded-4"
+    >
+
+        <div class="text-center">
+
+            <form id="formBusca">
+
+                <label class="divlabel" for="nomeRua">
+                    Digite o nome da Rua:
+                </label>
+
+                <br>
+
+                <input
+                    type="text"
+                    id="nomeRua"
+                    placeholder="Rua..."
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <button type="submit" class="btn btn-primary">
+                    Buscar
+                </button>
+
+                <button type="reset" class="btn btn-secondary">
+                    Limpar
+                </button>
+
+            </form>
+
+            <div class="resultado" id="resultado"></div>
+
+        </div>
+
+        <h2>Lista de ruas para Demonstração:</h2>
+        <p>Rua das Flores</p>
+        <p>Rua Paraná</p>
+        <p>Rua Brasil</p>
+        <p>Rua São Paulo</p>
+        <p>Rua das Araucárias</p>
+    
+    </div>
+
+
+    <script>
+
+        const ruasIniciais = [
+
+            {
+                nomeRua: "Rua das Flores",
+                primeiro_dia: "Segunda-feira",
+                primeiro_horario: "08:00",
+                segundo_dia: "Quarta-feira",
+                segundo_horario: "08:00",
+                terceiro_dia: "Sexta-feira",
+                terceiro_horario: "08:00"
+            },
+
+            {
+                nomeRua: "Rua Paraná",
+                primeiro_dia: "Terça-feira",
+                primeiro_horario: "09:00",
+                segundo_dia: "Quinta-feira",
+                segundo_horario: "09:00",
+                terceiro_dia: "Sábado",
+                terceiro_horario: "09:00"
+            },
+
+            {
+                nomeRua: "Rua Brasil",
+                primeiro_dia: "Segunda-feira",
+                primeiro_horario: "07:30",
+                segundo_dia: "Quarta-feira",
+                segundo_horario: "07:30",
+                terceiro_dia: "Sexta-feira",
+                terceiro_horario: "07:30"
+            },
+
+            {
+                nomeRua: "Rua São Paulo",
+                primeiro_dia: "Terça-feira",
+                primeiro_horario: "10:00",
+                segundo_dia: "Quinta-feira",
+                segundo_horario: "10:00",
+                terceiro_dia: "Sábado",
+                terceiro_horario: "10:00"
+            },
+
+            {
+                nomeRua: "Rua das Araucárias",
+                primeiro_dia: "Segunda-feira",
+                primeiro_horario: "13:00",
+                segundo_dia: "Quarta-feira",
+                segundo_horario: "13:00",
+                terceiro_dia: "Sexta-feira",
+                terceiro_horario: "13:00"
+            }
+
+        ];
+
+
+        if (localStorage.getItem("ruasDemo") === null) {
+
+            localStorage.setItem(
+                "ruasDemo",
+                JSON.stringify(ruasIniciais)
+            );
+
+        }
+
+
+        document
+            .getElementById("formBusca")
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                const nome = document
+                    .getElementById("nomeRua")
+                    .value.trim();
+
+                const resultadoDiv =
+                    document.getElementById("resultado");
+
+
+                const ruas = JSON.parse(
+                    localStorage.getItem("ruasDemo")
+                ) || [];
+
+
+                const ruaEncontrada = ruas.find(rua =>
+                    rua.nomeRua.toLowerCase() === nome.toLowerCase()
+                );
+
+
+                if (!ruaEncontrada) {
+
+                    resultadoDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            Rua não encontrada!
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                resultadoDiv.innerHTML = `
+
+                    <div class="alert alert-success text-start">
+
+                        <h5 class="text-center">
+                            ${ruaEncontrada.nomeRua}
+                        </h5>
+
+                        <hr>
+
+                        <strong>Primeiro dia:</strong>
+                        ${ruaEncontrada.primeiro_dia}
+                        - ${ruaEncontrada.primeiro_horario}
+
+                        <br><br>
+
+                        <strong>Segundo dia:</strong>
+                        ${ruaEncontrada.segundo_dia}
+                        - ${ruaEncontrada.segundo_horario}
+
+                        <br><br>
+
+                        <strong>Terceiro dia:</strong>
+                        ${ruaEncontrada.terceiro_dia}
+                        - ${ruaEncontrada.terceiro_horario}
+
+                    </div>
+
+                `;
+
+            });
+
+
+        document
+            .getElementById("formBusca")
+            .addEventListener("reset", function () {
+
+                document.getElementById("resultado").innerHTML = "";
+
+            });
+
+    </script>
+
+</body>
+
+</html>
